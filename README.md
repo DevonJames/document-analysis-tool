@@ -126,7 +126,7 @@ npm run server
 npm run dev
 ```
 
-The server runs on `http://localhost:3000` by default.
+The server runs on `http://localhost:3001` by default.
 
 ## CLI Commands
 
@@ -344,7 +344,7 @@ output/
 | `XAI_API_KEY` | Grok API key | (none) |
 | `PYTHON_PATH` | Python executable path | `python3` |
 | `IMAGE_RESOLUTION` | DPI for PDF conversion | `300` |
-| `PORT` | API server port | `3000` |
+| `PORT` | API server port | `3001` |
 | `HOST` | API server host | `localhost` |
 
 ### Example .env File
@@ -355,7 +355,7 @@ DEFAULT_BACKEND=doctr
 XAI_API_KEY=your_api_key_here
 PYTHON_PATH=/usr/local/bin/python3
 IMAGE_RESOLUTION=300
-PORT=3000
+PORT=3001
 ```
 
 ## OCR Backends
@@ -424,18 +424,18 @@ node index.js process ./handwritten-notes --backend trocr
 npm run server
 
 # In another terminal, submit a job
-curl -X POST http://localhost:3000/api/process/file \
+curl -X POST http://localhost:3001/api/process/file \
   -H "Content-Type: application/json" \
   -d '{"filePath": "./document.pdf", "backend": "doctr"}'
 
 # Check job status
-curl http://localhost:3000/api/process/status/{jobId}
+curl http://localhost:3001/api/process/status/{jobId}
 
 # List all processed documents
-curl http://localhost:3000/api/documents
+curl http://localhost:3001/api/documents
 
 # Search for documents mentioning "contract"
-curl "http://localhost:3000/api/search?text=contract"
+curl "http://localhost:3001/api/search?text=contract"
 ```
 
 ## Troubleshooting
